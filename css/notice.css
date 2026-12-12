@@ -1,0 +1,52 @@
+/* JT COREA — 공식 입장 팝업(홈). 내릴 때는 index.html 의 팝업 묶음·연결 두 줄과 이 파일, js/notice.js 를 함께 지운다. */
+.nt{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.8)}
+.nt[hidden]{display:none}
+html.nt-open{overflow:hidden;scrollbar-gutter:stable}
+
+.nt-box{display:flex;flex-direction:column;width:min(660px,100%);max-height:calc(100vh - 32px);max-height:min(860px,calc(100dvh - 32px));background:#fff;color:#111;border:1.5px solid var(--lemon);animation:ntIn .24s ease-out both}
+@keyframes ntIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nt-box{animation:none}}
+
+/* 위 띠: 회사 표시 + 닫기 */
+.nt-hd{flex:none;display:flex;align-items:center;justify-content:space-between;height:52px;padding-left:20px;background:var(--ink);color:#fff}
+.nt-org{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:.02em}
+.nt-org img{height:22px;width:auto}
+.nt-x{flex:none;width:52px;height:52px;background:var(--lemon);color:#000;font-family:var(--disp);font-weight:800;font-size:13px;transition:background .18s}
+.nt-x:hover{background:#fff}
+
+/* 본문: 길면 이 안에서만 스크롤 */
+.nt-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:32px 40px 36px;scrollbar-width:thin;scrollbar-color:#b5b5b5 transparent;
+  /* 아래(위)에 글이 더 있을 때만 가장자리에 옅은 그늘이 보인다 — 스크롤 막대가 안 보이는 휴대폰용 표시 */
+  background:linear-gradient(#fff 40%,rgba(255,255,255,0)) top/100% 28px no-repeat local,linear-gradient(rgba(255,255,255,0),#fff 60%) bottom/100% 28px no-repeat local,linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,0)) top/100% 10px no-repeat scroll,linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.16)) bottom/100% 10px no-repeat scroll,#fff}
+.nt-body:focus{outline:none}
+.nt-body h2{font-size:23px;line-height:1.38;font-weight:800;letter-spacing:-.025em;color:#0a0a0a}
+.nt-body h2 span{white-space:nowrap}
+.nt-date{margin-top:10px;padding-bottom:20px;border-bottom:2px solid #0a0a0a;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#595959}
+.nt-txt{margin-top:24px;font-size:15px;line-height:1.8;letter-spacing:-.012em;color:#1b1b1b}
+.nt-txt p{text-wrap:pretty}
+.nt-txt .nw{white-space:nowrap}
+.nt-txt p+p{margin-top:14px}
+.nt-sign{margin-top:32px;text-align:right;font-size:15px;font-weight:700;color:#0a0a0a}
+
+/* 아래 띠: 오늘 하루 보지 않기 + 닫기 */
+.nt-ft{flex:none;display:flex;align-items:stretch;justify-content:space-between;gap:12px;min-height:56px;padding-left:20px;background:var(--ink);color:#fff}
+.nt-ft button{min-height:44px;font-size:13px}
+.nt-today{color:#e0e0e0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px;transition:color .18s}
+.nt-today:hover{color:#fff;text-decoration-color:#fff}
+.nt-close{padding:0 30px;background:var(--lemon);color:#000;font-weight:800;transition:background .18s}
+.nt-close:hover{background:#fff}
+
+@media (max-width:600px){
+  .nt{padding:10px}
+  .nt-box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .nt-hd{height:48px;padding-left:16px}
+  .nt-x{width:48px;height:48px}
+  .nt-body{padding:26px 20px 30px}
+  .nt-body h2{font-size:20px}
+  .nt-date{padding-bottom:16px}
+  .nt-txt{margin-top:20px;font-size:14.5px;line-height:1.8}
+  .nt-txt p+p{margin-top:12px}
+  .nt-sign{margin-top:26px;font-size:14.5px}
+  .nt-ft{min-height:52px;padding-left:16px}
+  .nt-close{padding:0 24px}
+}
